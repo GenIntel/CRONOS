@@ -9,14 +9,23 @@
   <!-- Open Graph -->
   <meta property="og:title" content="CRONOS: Benchmarking Counterfactual Physical Consistency in Video Models" />
   <meta property="og:description" content="An intervention-based benchmark for evaluating counterfactual physical consistency in video generation models." />
-  <meta property="og:image" content="assets/images/teaser.svg" />
+  <meta property="og:image" content="assets/images/overview_clean.jpg" />
   <meta property="og:type" content="website" />
 
-  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    #overview-cc {
+      position: absolute; top: 12px; right: 12px; padding: 6px 10px;
+      border: 1px solid #ffffffaa; border-radius: 6px; cursor: pointer;
+      background: #101216db; color: white; font: bold 14px sans-serif;
+    }
+    #overview-cc[aria-pressed="true"] { background: white; color: #101216; }
+    #overview-cc:focus-visible { outline: 3px solid #70afff; }
+  </style>
 </head>
 <body>
 
@@ -54,15 +63,30 @@
         </a>
       </nav>
 
-      <!-- ============ TEASER FIGURE ============ -->
-      <figure class="figure teaser-figure">
-        <img src="assets/images/teaser.svg" alt="CRONOS benchmark overview: three physical events with multiple futures, four visual interventions (object, appearance, viewpoint, scene), and evaluation of physical understanding and sensitivity to interventions." class="figure-image" />
-        <figcaption>
-          <strong>Figure 1.</strong> The CRONOS benchmark evaluates counterfactual physical consistency:
-          whether a model's predictions of physical events respond appropriately to controlled changes
-          in the visual input.
-        </figcaption>
-      </figure>
+      <h2 style="margin: 0 0 24px; line-height: 1.3; text-wrap: balance">Are video models consistent under visual interventions?</h2>
+      <div class="teaser-media" style="position:relative">
+        <video id="overview" aria-label="CRONOS overview" controls playsinline preload="metadata" poster="assets/images/overview_clean.jpg" class="teaser-video">
+          <source src="assets/videos/overview_clean.mp4" type="video/mp4">
+          <!-- Embed WebVTT so the caption track also works when opened locally. -->
+          <track kind="captions" label="English" srclang="en" src="data:text/vtt;base64,V0VCVlRUCgowMDowMC4yNTAgLS0+IDAwOjA1LjE3MApXZSBwcmVzZW50IENST05PUywgYSBiZW5jaG1hcmsgZm9yIGNvdW50ZXJmYWN0dWFsIHBoeXNpY2FsIGNvbnNpc3RlbmN5IGluIHZpZGVvIG1vZGVscy4KCjAwOjA1Ljc1MCAtLT4gMDA6MTIuMTcwClZpZGVvIG1vZGVscyBjYW4gZ2VuZXJhdGUgcmVhbGlzdGljIGZvb3RhZ2UsIGFuZCBhcmUgaW5jcmVhc2luZ2x5IHVzZWQgYXMgd29ybGQgbW9kZWxzIHRoYXQgcHJlZGljdCBwaHlzaWNhbCBldmVudHMuCgowMDoxMi43NTAgLS0+IDAwOjIwLjE3MApCdXQgZG9lcyBhIG1vZGVsIHRoYXQgZ2V0cyBhbiBldmVudCByaWdodCBhY3R1YWxseSB1bmRlcnN0YW5kIGl0PyBDaGFuZ2Ugb25seSB0aGUgY2FtZXJhIHZpZXdwb2ludCwgYW5kIHRoZSBzYW1lIG1vZGVsIGNhbiBmYWlsLgoKMDA6MjAuNzUwIC0tPiAwMDoyNi4yNDUKV2UgY2FsbCB0aGlzIGNvdW50ZXJmYWN0dWFsIHBoeXNpY2FsIGNvbnNpc3RlbmN5LiBQcmVkaWN0aW9ucyBzaG91bGQgc3RheSBzdGFibGUgdW5kZXIgbnVpc2FuY2UgY2hhbmdlcywKCjAwOjI2LjMyNSAtLT4gMDA6MzAuOTYyCmxpa2Ugdmlld3BvaW50IG9yIGFwcGVhcmFuY2UsIGFuZCBhZGFwdCBjb2hlcmVudGx5IHdoZW4gdGhlIHNjZW5lIG9yIHRoZSBvYmplY3QgY2hhbmdlcy4KCjAwOjM0LjA0MiAtLT4gMDA6NDIuNDYyCkNST05PUyBpcyByZW5kZXJlZCBpbiBVbnJlYWwgRW5naW5lIGFuZCBjb3ZlcnMgdGhyZWUgcmlnaWQtYm9keSBldmVudHM6IGFuIG9iamVjdCBmYWxsaW5nIGZyb20gYW4gZWRnZSwgYSBjb2xsaXNpb24sIGFuZCBhbiBvY2NsdXNpb24uCgowMDo0My4wNDIgLS0+IDAwOjQ3LjU0NQpGcm9tIGVhY2ggaW5wdXQsIHdlIGludGVydmVuZSBvbiBvbmUgdmlzdWFsIGZhY3RvciBhdCBhIHRpbWU6IHRoZSBzY2VuZSwKCjAwOjQ4LjEyNSAtLT4gMDA6NTAuNTQ1CnRoZSBjYW1lcmEgdmlld3BvaW50LAoKMDA6NTEuMTI1IC0tPiAwMDo1My41NDUKdGhlIG9iamVjdCdzIGFwcGVhcmFuY2UsCgowMDo1NC4xMjUgLS0+IDAwOjU3LjA0NQpvciB0aGUgb2JqZWN0IGNhdGVnb3J5LgoKMDA6NTcuNjI1IC0tPiAwMTowNi4wNDUKRWFjaCBpbnB1dCBjb21lcyB3aXRoIHRocmVlIHZhbGlkIGZ1dHVyZXMgdGhhdCBkaWZmZXIgaW4gbWFzcywgZWxhc3RpY2l0eSBvciBmcmljdGlvbiwgc28gYSBtb2RlbCBpcyBub3QgcGVuYWxpemVkIGZvciBhIHBsYXVzaWJsZSBvdXRjb21lLgoKMDE6MDYuNjI1IC0tPiAwMToxMi41NDUKSW4gdG90YWw6IDY3NSBpbnB1dHMgYW5kIG92ZXIgdHdvIHRob3VzYW5kIGdyb3VuZC10cnV0aCB2aWRlb3MsIGluIGEgZmFjdG9yaWFsIGRlc2lnbi4KCjAxOjEzLjEyNSAtLT4gMDE6MTkuMzc4CkVhY2ggbW9kZWwgcmVjZWl2ZXMgdGhlIGZpcnN0IGZyYW1lLCBvciBhIHNob3J0IGNsaXAsIHRvZ2V0aGVyIHdpdGggYSB0ZXh0IHByb21wdCwgYW5kIHByZWRpY3RzIHdoYXQgaGFwcGVucyBuZXh0LgoKMDE6MjIuNDU4IC0tPiAwMTozMC4xNzIKV2Ugc2NvcmUgZXZlcnkgdmlkZW8gb24gZm91ciBhc3BlY3RzOiBiYWNrZ3JvdW5kIHN0YWJpbGl0eSwgbW90aW9uIHNpbWlsYXJpdHkgdG8gdGhlIGNsb3Nlc3QgdmFsaWQgZnV0dXJlLAoKMDE6MzAuMjUyIC0tPiAwMTozNy4zNzgKYXBwZWFyYW5jZSBzdGFiaWxpdHkgb2YgdGhlIG9iamVjdHMsIGFuZCBwaHlzaWNhbCBwbGF1c2liaWxpdHksIGp1ZGdlZCBieSBhIHZpc2lvbi1sYW5ndWFnZSBtb2RlbC4KCjAxOjM3Ljk1OCAtLT4gMDE6NDUuMzc4CkEgdmlkZW8gaXMgYSBzdWNjZXNzIG9ubHkgaWYgYWxsIGZvdXIgcGFzcyB0aHJlc2hvbGRzIGNhbGlicmF0ZWQgb24gaHVtYW4gcmF0aW5ncywgYW5kIG5vIG9iamVjdCBkaXNhcHBlYXJzLgoKMDE6NDUuOTU4IC0tPiAwMTo1Ni4wOTgKU2Vuc2l0aXZpdHkgYXNrcyBob3cgbXVjaCBhIG1vZGVsJ3MgcXVhbGl0eSBjaGFuZ2VzIHdoZW4gd2UgaW50ZXJ2ZW5lIG9uIG9uZSBmYWN0b3IsIGNvbXBhcmVkIHdpdGggc2ltcGx5IGRyYXdpbmcgYSBuZXcgcmFuZG9tCgowMTo1Ni4xNzggLS0+IDAxOjU2LjUwMwpzZWVkLgoKMDE6NTcuMDgzIC0tPiAwMjowMy41MDMKQSBzZW5zaXRpdml0eSBvZiBvbmUgbWVhbnMgdGhlIGludGVydmVudGlvbiBtYXR0ZXJzIGFzIG11Y2ggYXMgYSBuZXcgc2VlZC4gTG93ZXIgbWVhbnMgbW9yZSBjb25zaXN0ZW50LgoKMDI6MDcuNTgzIC0tPiAwMjoxNC41MDIKRmlyc3QsIG9wZW4tc291cmNlIG1vZGVscyBkbyBub3QgcmVsaWFibHkgZ2VuZXJhdGUgZXZlbiB0aGVzZSBiYXNpYyBldmVudHMuIFRoZSBiZXN0IHN1Y2NlZWQgb24ganVzdCBvdmVyIGhhbGYgb2YgdGhlIHZpZGVvcywKCjAyOjE0LjU4MiAtLT4gMDI6MTYuNDYyCndoaWxlIHRoZSByZW5kZXJzIHJlYWNoIDk3IHBlcmNlbnQuCgowMjoxNy4wNDIgLS0+IDAyOjIyLjQ2MgpPYmplY3RzIGRpc3RvcnQsIHN0b3Agd2l0aG91dCBjYXVzZSwgb3IgdmFuaXNoLgoKMDI6MjMuMDQyIC0tPiAwMjozMi40NjIKU2Vjb25kLCBubyBtb2RlbCBpcyByb2J1c3RseSBjb25zaXN0ZW50LiBNb2RlbHMgYXJlIG1vcmUgdGhhbiB0d2ljZSBhcyBzZW5zaXRpdmUgdG8gaW50ZXJ2ZW50aW9ucyBhcyB0aGUgcmVuZGVycy4KCjAyOjMzLjA0MiAtLT4gMDI6NDQuMTI4CkZvciBhbG1vc3QgZXZlcnkgbW9kZWwsIGEgdmlld3BvaW50IGNoYW5nZSBhbG9uZSBhbHRlcnMgcXVhbGl0eSBtb3JlIHRoYW4gcmVzYW1wbGluZyB0aGUgc2VlZC4KCjAyOjQ0LjcwOCAtLT4gMDI6NTIuMjcwCkFwcGVhcmFuY2UgY2hhbmdlcyBhcmUgaGFuZGxlZCBiZXN0LiBGb3IgZXhhbXBsZSwgTWluaU1heCBIMyBpcyByb2J1c3QgdG8gYSBuZXcgb2JqZWN0IG9yIGNvbG9yLCBidXQgYnJlYWtzIHdoZW4gdGhlIHNjZW5lIG9yIHRoZQoKMDI6NTIuMzUwIC0tPiAwMjo1My4zMzcKdmlld3BvaW50IGNoYW5nZXMuCgowMjo1My45MTcgLS0+IDAzOjAzLjA0NQpUaGlyZCwgY29uZGl0aW9uaW5nIG9uIGEgZmV3IGZyYW1lcyBpbnN0ZWFkIG9mIG9uZSBoZWxwcy4gQ29zbW9zMyBnb2VzIGZyb20gNDMgdG8gNTcgcGVyY2VudCBzdWNjZXNzLCBhbmQgYmVjb21lcyBtb3JlIGNvbnNpc3RlbnQuCgowMzowMy42MjUgLS0+IDAzOjA5Ljk2MgpGb3VydGgsIHNjYWxlIGFsb25lIGlzIG5vdCBlbm91Z2guIFRoZSAxNC1iaWxsaW9uIENvc21vcyBtb2RlbCBkb2VzIHdvcnNlIHRoYW4gaXRzIDItYmlsbGlvbiBzaWJsaW5nLgoKMDM6MTAuNTQyIC0tPiAwMzoxNy44ODgKRmluYWxseSwgc3RhYmxlIHZpc3VhbHMgZG8gbm90IGd1YXJhbnRlZSBjb3JyZWN0IGR5bmFtaWNzLiBIdW55dWFuVmlkZW8gMS41IGtlZXBzIHRoZSBzY2VuZSBpbnRhY3QgYnV0IGdldHMgdGhlIG1vdGlvbiB3cm9uZy4KCjAzOjE3Ljk2OCAtLT4gMDM6MjMuMjk1Ck1pbmlNYXggSDMgcHJlc2VydmVzIGFwcGVhcmFuY2UsIHlldCBmYWlscyBtb3Rpb24gc2ltaWxhcml0eSBpbiBvdmVyIGEgdGhpcmQgb2YgdGhlIHZpZGVvcy4KCjAzOjIzLjg3NSAtLT4gMDM6MzMuMjk1CkNvbW1lcmNpYWwgc3lzdGVtcyBhcmUgbm90IHVuaWZvcm1seSBhaGVhZC4gU2VlZGFuY2UgcmVhY2hlcyA3NCBwZXJjZW50LCB3aGlsZSBWZW8gYW5kIFJ1bndheSBzdGF5IGF0IDE0LgoKMDM6MzMuODc1IC0tPiAwMzozOC43OTUKT24gcmVhbCBmb290YWdlLCB0aGUgZ2VuZXJhbCB0cmVuZHMgYW5kIGZhaWx1cmUgbW9kZXMgYXJlIHNoYXJlZC4KCjAzOjM5LjM3NSAtLT4gMDM6NDYuMjk1ClJlYWxpc3RpYyB2aWRlbyBkb2VzIG5vdCBpbXBseSBjb25zaXN0ZW50IHBoeXNpY3MuIENST05PUyBtYWtlcyB0aGF0IGdhcCBtZWFzdXJhYmxlLgo=">
+        </video>
+        <button id="overview-cc" type="button" aria-controls="overview" aria-label="English captions"
+                title="Toggle English captions" aria-pressed="false">CC</button>
+        <script>
+          (() => {
+            const video = document.getElementById('overview');
+            const button = document.getElementById('overview-cc');
+            const captions = video.textTracks[0];
+            captions.mode = 'disabled';
+            const sync = () => button.setAttribute('aria-pressed', String(captions.mode === 'showing'));
+            video.textTracks.addEventListener('change', sync);
+            button.addEventListener('click', () => {
+              captions.mode = captions.mode === 'showing' ? 'disabled' : 'showing';
+              sync();
+            });
+          })();
+        </script>
+      </div>
     </div>
   </header>
 
@@ -81,17 +105,10 @@
         In contrast to previous benchmarks, CRONOS systematically intervenes on four factors — camera
         viewpoint, scene, object category, and object appearance — while keeping the underlying
         physical event type, such as a fall, collision, or occlusion, fixed.
-        Our evaluation of recent open-source video generators reveals <strong>substantial failures in
-        counterfactual physical consistency</strong>: prediction quality for the same physical event
-        type is affected by appearance, environment, and particularly viewpoint changes.
+        Across twelve open-source model configurations, changing object appearance affects quality
+        less than resampling the random seed. Changing the viewpoint, scene or object category
+        usually has a larger effect, even when the underlying dynamics stay the same.
       </p>
-
-      <!-- ============ TEASER VIDEO with controls ============ -->
-      <div class="teaser-media teaser-media--after-abstract">
-        <video controls poster="assets/images/video_frame.png" class="teaser-video">
-          <source src="assets/videos/CRONOS.mov" type="video/mp4">
-        </video>
-      </div>
     </div>
   </section>
 
@@ -168,76 +185,67 @@
 
       <!-- =============== FOUR INTERVENTIONS =============== -->
       <h3>Systematic Visual Interventions</h3>
-      <p>
-        For each event, CRONOS applies one intervention at a time while holding the remaining
-        variables fixed. 
-      </p>
-
-      <!-- Compact list of the four interventions -->
-      <ul class="intervention-list">
-        <li class="intervention-item">
-          <span class="intervention-icon">📷</span>
-          <div class="intervention-body">
-            <div class="intervention-head">
-              <span class="intervention-name">Camera Viewpoint</span>
-            </div>
-            <p>The rendering viewpoint is changed.
-              Probes whether models disentangle scene geometry from observed motion.</p>
-          </div>
-        </li>
-        <li class="intervention-item">
-          <span class="intervention-icon">🎨</span>
-          <div class="intervention-body">
-            <div class="intervention-head">
-              <span class="intervention-name">Object Appearance</span>
-            </div>
-            <p>Visual attributes (e.g., color) of the primary object are changed without altering physical parameters —
-              isolating whether models disentangle appearance from dynamics.</p>
-          </div>
-        </li>
-        <li class="intervention-item">
-          <span class="intervention-icon">🏞️</span>
-          <div class="intervention-body">
-            <div class="intervention-head">
-              <span class="intervention-name">Scene</span>
-            </div>
-            <p>The full scene is replaced — background, lighting, and event-relevant layout details
-              change. Alters how the event unfolds across scenes, testing whether models
-              adapt the event dynamics coherently to the new context.</p>
-          </div>
-        </li>
-        <li class="intervention-item">
-          <span class="intervention-icon">📦</span>
-          <div class="intervention-body">
-            <div class="intervention-head">
-              <span class="intervention-name">Object Category</span>
-            </div>
-            <p>The object of interest is replaced with another, changing both visual properties and
-              physical parameters (mass, friction). Probes generalization across instances.</p>
-          </div>
-        </li>
-      </ul>
-
+      <p>Each render changes one factor in the same fall. Use the original video to pause or replay all five together.</p>
+      <div class="fall-comparison">
+        <div class="fall-original">
+          <h4>Original</h4>
+          <video controls autoplay muted loop playsinline aria-label="Original soccer ball fall and shared playback controls" src="assets/videos/fall/original.mp4"></video>
+        </div>
+        <div class="fall-variants">
+          <h4>Variations</h4>
+          <figure>
+            <video muted playsinline preload="auto" aria-label="Camera viewpoint variation" src="assets/videos/fall/view.mp4"></video>
+            <figcaption><strong>Camera viewpoint</strong>The camera moves overhead while the ball follows the same path.</figcaption>
+          </figure>
+          <figure>
+            <video muted playsinline preload="auto" aria-label="Object appearance variation" src="assets/videos/fall/appearance.mp4"></video>
+            <figcaption><strong>Object appearance</strong>The ball changes from white to red. Its motion stays the same.</figcaption>
+          </figure>
+          <figure>
+            <video muted playsinline preload="auto" aria-label="Scene variation" src="assets/videos/fall/scene.mp4"></video>
+            <figcaption><strong>Scene</strong>The ball rolls off a round indoor table with a different edge and height.</figcaption>
+          </figure>
+          <figure>
+            <video muted playsinline preload="auto" aria-label="Object category variation" src="assets/videos/fall/object.mp4"></video>
+            <figcaption><strong>Object category</strong>A toy truck replaces the ball, changing how the object rolls and falls.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <script>
+        (() => {
+          const [original, ...variations] = document.querySelectorAll('.fall-comparison video');
+          function sync() {
+            for (const clip of variations) {
+              if (clip.readyState && Math.abs(clip.currentTime - original.currentTime) > 0.06)
+                clip.currentTime = original.currentTime;
+              clip.playbackRate = original.playbackRate;
+              if (original.paused || original.seeking) clip.pause();
+              else if (clip.paused) clip.play().catch(() => {});
+            }
+          }
+          for (const event of ['playing', 'pause', 'seeked', 'ratechange', 'timeupdate'])
+            original.addEventListener(event, sync);
+          sync();
+        })();
+      </script>
 
       <!-- =============== EVALUATION METRICS =============== -->
       <h3>Evaluation Metrics</h3>
       <p>
-        CRONOS decomposes generation quality into complementary per-video metrics, validated against
-        human ratings.
+        Three annotators rated each of 540 videos. Across eight model configurations, the four
+        automated scores correlated with average human judgments (Pearson r = 0.75–1.00).
       </p>
-
       <div class="metric-list">
-        <div class="metric-item"><strong>Background Stability</strong> — perturbations in environment over time, camera movement and appearance of new objects.</div>
-        <div class="metric-item"><strong>Appearance Stability</strong> — consistency of object appearance over time.</div>
-        <div class="metric-item"><strong>3D-Shape Stability</strong> — geometric consistency of objects throughout the video.</div>
-        <div class="metric-item"><strong>Motion Similarity</strong> — appearance-invariant motion agreement with the best-matching rendered rollout.</div>
-        <div class="metric-item"><strong>Physical Plausibility</strong> — VLM-as-judge (Qwen3-VL-32B) over physics-specific questions.</div>
-        <div class="metric-item"><strong>Success Rate</strong> — a video passes only if every metric clears its human-calibrated threshold and no object disappears.</div>
+        <div class="metric-item"><strong>Background stability</strong> measures pixel changes against the input frame to detect camera movement, lighting drift and new objects.</div>
+        <div class="metric-item"><strong>Motion similarity</strong> compares the generated motion with multiple plausible renders using DisMo, an encoder designed to ignore appearance.</div>
+        <div class="metric-item"><strong>Appearance stability</strong> tracks each object’s visual identity by comparing DINOv2 features from masked objects with the reference videos.</div>
+        <div class="metric-item"><strong>Physical plausibility</strong> uses Qwen3.8-27B to answer yes-or-no questions about physical violations and whether the event finishes.</div>
+        <div class="metric-item"><strong>Success rate</strong> is the fraction of videos that pass all four human-calibrated thresholds without losing an object.</div>
       </div>
       <p>
-        To measure counterfactual consistency, we compute each model's <strong>sensitivity to
-        interventions</strong>: how much these metrics change under an intervention, relative to
-        resampling the seed.
+        <strong>Sensitivity to interventions</strong> measures how much quality varies when one factor changes.
+        For each metric, we divide the average pairwise score difference by the average difference
+        across random seeds, using a shared baseline across models. We then average over groups, seeds and metrics.
       </p>
     </div>
   </section>
@@ -255,63 +263,36 @@
       <div class="findings-grid">
         <div class="finding-card">
           <div class="finding-number">01</div>
-          <h3>Models fail at basic rigid-body physics</h3>
-          <p>
-            All evaluated open-source video models struggle to reliably generate short clips of basic
-            rigid-body physics. Even the strongest model (<strong>MiniMax-H3</strong>) achieves
-            only a <strong>36% success rate</strong>, with most models below 20%.
-          </p>
+          <h3>Even the best models fail frequently</h3>
+          <p>Cosmos3-Super (V2V) succeeds on <strong>57%</strong> of videos, followed by MiniMax-H3 (54%) and Wan2.2 (53%). Ground-truth renders pass 97% of the time.</p>
         </div>
-
         <div class="finding-card">
           <div class="finding-number">02</div>
-          <h3>Visual stability &ne; physical correctness</h3>
-          <p>
-            Models that generate stable backgrounds and objects can still fail to produce the expected
-            physical event. On falling objects, Wan2.2 has the best background stability and motion
-            similarity, yet its <strong>physical plausibility falls below the calibrated threshold</strong>.
-          </p>
+          <h3>Viewpoint changes expose inconsistencies</h3>
+          <p>Moving the camera affects quality more than changing the seed in 10 of 12 configurations. Even the most consistent model averages 0.83 sensitivity, more than twice the render baseline of 0.38.</p>
         </div>
-
         <div class="finding-card">
           <div class="finding-number">03</div>
-          <h3>No model is counterfactually consistent</h3>
-          <p>
-            Generation quality changes substantially across interventions, <strong>especially for
-            scene and viewpoint changes</strong>. The models with the highest success rates are
-            generally the least sensitive (Spearman &rho; = &minus;0.87).
-          </p>
+          <h3>Five frames help Cosmos predict events</h3>
+          <p>Video conditioning improves background stability, physical plausibility, motion similarity and consistency for all three Cosmos configurations. Cosmos3-Super rises from 43% to 57% success.</p>
         </div>
-
         <div class="finding-card">
           <div class="finding-number">04</div>
-          <h3>Video conditioning helps beyond motion</h3>
-          <p>
-            V2V improves not only motion fidelity (as expected) but also <strong>background and
-            object stability</strong> and the <strong>consistency of generation quality across
-            interventions</strong>.
-          </p>
+          <h3>Scaling up Cosmos2.5 brings no gain</h3>
+          <p>The 2B model outperforms the 14B model with both image inputs (29% vs. 25% success) and video inputs (50% vs. 35%). The larger model also shows no improvement in average sensitivity.</p>
         </div>
-
         <div class="finding-card">
           <div class="finding-number">05</div>
-          <h3>Scaling alone is not enough</h3>
-          <p>
-            Scaling Cosmos2.5 from 2B to 14B parameters improves <strong>neither generation quality
-            nor consistency</strong> under interventions (V2V success drops from 23% to 14%). Model
-            size alone does not guarantee counterfactual physical consistency.
-          </p>
+          <h3>Stable images can hide incorrect motion</h3>
+          <p>HunyuanVideo-1.5 fails the background check on just 9% of videos but fails the motion check on 59%. MiniMax-H3 leads on appearance stability yet fails the motion check on 36%.</p>
         </div>
       </div>
 
-      <!-- ============ BENCHMARK TABLE ============ -->
       <h3>Benchmark Results</h3>
       <p>
-        Performance averaged across all videos. The table reports the headline
-        <strong>Success</strong> rate; per-metric scores (background stability, motion similarity,
-        appearance stability, 3D shape, physical plausibility) are plotted in the radar on the right
-        — all axes on a 0-1 scale. Solid lines are V2V, dashed lines I2V; by default the radar shows
-        I2V variants. <em>Click a row to toggle that model on or off in the radar.</em>
+        Scores average over all inputs and three seeds. Image-to-video (I2V, dashed) uses one frame.
+        Video-to-video (V2V, solid) uses five. The radar initially compares the three leading models.
+        <em>Select a row to add or remove a model.</em>
       </p>
 
       <div class="results-layout">
@@ -326,126 +307,127 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="results-row is-active" data-model-id="minimaxh3_i2v"
-                  data-metrics="0.36,0.61,0.55,0.62,0.75,0.91"
-                  data-label="MiniMax-H3 (I2V)"
-                  data-mode="i2v"
-                  data-color="#fd4848">
-                <td>1</td>
-                <td><span class="row-swatch" style="border:2px solid #fd4848;background:#fff"></span>MiniMax-H3</td>
-                <td>I2V</td>
-                <td><strong>0.36</strong></td>
-              </tr>
-              <tr class="results-row is-hidden" data-model-id="cosmos3_v2v"
-                  data-metrics="0.30,0.80,0.68,0.54,0.71,0.92"
+              <tr class="results-row is-active" data-model-id="cosmos3_v2v"
+                  data-metrics="0.57,0.80,0.70,0.73,0.85"
                   data-label="Cosmos3-Super (V2V)"
                   data-mode="v2v"
                   data-color="#125b3c">
-                <td>2</td>
+                <td>1</td>
                 <td><span class="row-swatch" style="background:#125b3c"></span>Cosmos3-Super</td>
                 <td>V2V</td>
-                <td>0.30</td>
+                <td>0.57</td>
               </tr>
-              <tr class="results-row is-hidden" data-model-id="cosmos2b_v2v"
-                  data-metrics="0.23,0.77,0.64,0.53,0.67,0.71"
-                  data-label="Cosmos2.5-2B (V2V)"
-                  data-mode="v2v"
-                  data-color="#37c789">
-                <td>3</td>
-                <td><span class="row-swatch" style="background:#37c789"></span>Cosmos2.5-2B</td>
-                <td>V2V</td>
-                <td>0.23</td>
+              <tr class="results-row is-active" data-model-id="minimaxh3_i2v"
+                  data-metrics="0.54,0.61,0.56,0.81,0.67"
+                  data-label="MiniMax-H3 (I2V)"
+                  data-mode="i2v"
+                  data-color="#fd4848">
+                <td>2</td>
+                <td><span class="row-swatch" style="border:2px solid #fd4848;background:#fff"></span>MiniMax-H3</td>
+                <td>I2V</td>
+                <td>0.54</td>
               </tr>
               <tr class="results-row is-active" data-model-id="wan14b_i2v"
-                  data-metrics="0.20,0.76,0.60,0.54,0.73,0.73"
+                  data-metrics="0.53,0.76,0.65,0.74,0.88"
                   data-label="Wan2.2-14B (I2V)"
                   data-mode="i2v"
                   data-color="#ffb109">
-                <td>4</td>
+                <td>3</td>
                 <td><span class="row-swatch" style="border:2px solid #ffb109;background:#fff"></span>Wan2.2-14B</td>
                 <td>I2V</td>
-                <td>0.20</td>
+                <td>0.53</td>
               </tr>
-              <tr class="results-row is-active" data-model-id="cosmos3_i2v"
-                  data-metrics="0.19,0.71,0.63,0.50,0.70,0.91"
+              <tr class="results-row is-hidden" data-model-id="cosmos2b_v2v"
+                  data-metrics="0.50,0.77,0.66,0.73,0.80"
+                  data-label="Cosmos2.5-2B (V2V)"
+                  data-mode="v2v"
+                  data-color="#37c789">
+                <td>4</td>
+                <td><span class="row-swatch" style="background:#37c789"></span>Cosmos2.5-2B</td>
+                <td>V2V</td>
+                <td>0.50</td>
+              </tr>
+              <tr class="results-row is-hidden" data-model-id="cosmos3_i2v"
+                  data-metrics="0.43,0.71,0.65,0.72,0.82"
                   data-label="Cosmos3-Super (I2V)"
                   data-mode="i2v"
                   data-color="#125b3c">
                 <td>5</td>
                 <td><span class="row-swatch" style="border:2px solid #125b3c;background:#fff"></span>Cosmos3-Super</td>
                 <td>I2V</td>
-                <td>0.19</td>
+                <td>0.43</td>
               </tr>
               <tr class="results-row is-hidden" data-model-id="cosmos14b_v2v"
-                  data-metrics="0.14,0.55,0.56,0.51,0.64,0.67"
+                  data-metrics="0.35,0.55,0.57,0.71,0.74"
                   data-label="Cosmos2.5-14B (V2V)"
                   data-mode="v2v"
                   data-color="#248f61">
                 <td>6</td>
                 <td><span class="row-swatch" style="background:#248f61"></span>Cosmos2.5-14B</td>
                 <td>V2V</td>
-                <td>0.14</td>
+                <td>0.35</td>
               </tr>
-              <tr class="results-row is-active" data-model-id="cosmos2b_i2v"
-                  data-metrics="0.12,0.60,0.56,0.50,0.63,0.66"
+              <tr class="results-row is-hidden" data-model-id="cosmos2b_i2v"
+                  data-metrics="0.29,0.61,0.59,0.69,0.69"
                   data-label="Cosmos2.5-2B (I2V)"
                   data-mode="i2v"
                   data-color="#37c789">
                 <td>7</td>
                 <td><span class="row-swatch" style="border:2px solid #37c789;background:#fff"></span>Cosmos2.5-2B</td>
                 <td>I2V</td>
-                <td>0.12</td>
+                <td>0.29</td>
               </tr>
-              <tr class="results-row is-active" data-model-id="cosmos14b_i2v"
-                  data-metrics="0.08,0.52,0.52,0.49,0.60,0.67"
+              <tr class="results-row is-hidden" data-model-id="cosmos14b_i2v"
+                  data-metrics="0.25,0.51,0.54,0.68,0.71"
                   data-label="Cosmos2.5-14B (I2V)"
                   data-mode="i2v"
                   data-color="#248f61">
                 <td>8</td>
                 <td><span class="row-swatch" style="border:2px solid #248f61;background:#fff"></span>Cosmos2.5-14B</td>
                 <td>I2V</td>
-                <td>0.08</td>
+                <td>0.25</td>
               </tr>
-              <tr class="results-row is-active" data-model-id="hunyuan1.5_i2v"
-                  data-metrics="0.06,0.69,0.50,0.52,0.61,0.48"
+              <tr class="results-row is-hidden" data-model-id="hunyuan1.5_i2v"
+                  data-metrics="0.21,0.69,0.52,0.68,0.71"
                   data-label="HunyuanVideo-1.5 (I2V)"
                   data-mode="i2v"
                   data-color="#8362cd">
                 <td>9</td>
                 <td><span class="row-swatch" style="border:2px solid #8362cd;background:#fff"></span>HunyuanVideo-1.5</td>
                 <td>I2V</td>
-                <td>0.06</td>
+                <td>0.21</td>
               </tr>
-              <tr class="results-row is-active" data-model-id="magi_i2v"
-                  data-metrics="0.02,0.21,0.46,0.51,0.57,0.54"
-                  data-label="MAGI-1-4.5B (I2V)"
-                  data-mode="i2v"
-                  data-color="#c0571e">
-                <td>10</td>
-                <td><span class="row-swatch" style="border:2px solid #c0571e;background:#fff"></span>MAGI-1-4.5B</td>
-                <td>I2V</td>
-                <td>0.02</td>
-              </tr>
-              <tr class="results-row is-active" data-model-id="cogvideox_i2v"
-                  data-metrics="0.02,0.39,0.35,0.40,0.49,0.58"
+              <tr class="results-row is-hidden" data-model-id="cogvideox_i2v"
+                  data-metrics="0.05,0.39,0.39,0.55,0.42"
                   data-label="CogVideoX1.5-5B (I2V)"
                   data-mode="i2v"
                   data-color="#30a8ef">
                 <td>10</td>
                 <td><span class="row-swatch" style="border:2px solid #30a8ef;background:#fff"></span>CogVideoX1.5-5B</td>
                 <td>I2V</td>
-                <td>0.02</td>
+                <td>0.05</td>
+              </tr>
+              <tr class="results-row is-hidden" data-model-id="magi_i2v"
+                  data-metrics="0.05,0.19,0.47,0.67,0.45"
+                  data-label="MAGI-1-4.5B (I2V)"
+                  data-mode="i2v"
+                  data-color="#c0571e">
+                <td>10</td>
+                <td><span class="row-swatch" style="border:2px solid #c0571e;background:#fff"></span>MAGI-1-4.5B</td>
+                <td>I2V</td>
+                <td>0.05</td>
               </tr>
               <tr class="results-row is-hidden" data-model-id="magi_v2v"
-                  data-metrics="0.01,0.22,0.47,0.47,0.58,0.51"
+                  data-metrics="0.03,0.21,0.49,0.62,0.46"
                   data-label="MAGI-1-4.5B (V2V)"
                   data-mode="v2v"
                   data-color="#c0571e">
                 <td>12</td>
                 <td><span class="row-swatch" style="background:#c0571e"></span>MAGI-1-4.5B</td>
                 <td>V2V</td>
-                <td>0.01</td>
+                <td>0.03</td>
               </tr>
+              <tr><td>—</td><td>Ground-truth renders</td><td>—</td><td>0.97</td></tr>
             </tbody>
           </table>
         </div>
@@ -477,12 +459,18 @@
           <canvas id="sensitivity-chart" aria-label="Sensitivity to interventions chart"></canvas>
         </div>
         <figcaption>
-          <strong>Figure 2.</strong> Sensitivity to counterfactual interventions averaged across
-          metrics. Lower is better: values below 1 mean an intervention changes generation quality less
-          than resampling the seed, values above 1 mean it changes it more. All models show substantial
-          variation across intervention types, especially for scene and viewpoint changes.
+          <strong>Figure 1.</strong> Sensitivity by intervention. The dashed line marks the effect of
+          resampling the seed. Every model falls below that line for appearance changes, yet all
+          exceed the ground-truth renders for every intervention.
         </figcaption>
       </figure>
+
+      <h3>Additional experiments</h3>
+      <p><strong>Real recordings.</strong> Across seven models, success rates on real and simulated videos
+        showed similar rankings (Spearman ρ = 0.90). Absolute success rates were lower on real videos.</p>
+      <p><strong>Commercial models.</strong> On a separate subset of 90 image-to-video inputs,
+        Seedance 2.0 succeeded on 74%, Runway Gen-4.5 on 14% and Veo 3.1 on 14%.
+        Limited control over random seeds prevented a sensitivity comparison.</p>
     </div>
   </section>
 
@@ -755,15 +743,13 @@
           across data domains.
         </li>
         <li>
-          <strong>Benchmark scope.</strong> CRONOS covers three basic rigid-body interactions. Since even
-          the strongest evaluated model succeeds on only 36% of videos, harder phenomena would add
-          difficulty without making failures easier to diagnose. Natural extensions include further
-          rigid-body events (ramps, stacking, containment) and a non-rigid track.
+          <strong>Benchmark scope.</strong> The three events cover basic rigid-body interactions.
+          Performance on deformable objects or more complex events remains an open question.
         </li>
         <li>
-          <strong>Scope of evaluated models.</strong> We evaluate open-source models with fixed weights
-          and reproducible settings, not closed commercial systems (Veo, Sora, Kling), to ensure
-          scientific reproducibility and verifiability by the research community.
+          <strong>Evaluation.</strong> Different outcomes can receive similar quality scores.
+          Low sensitivity alone cannot establish that the dynamics are correct. Individual scores
+          can be noisy, so we compare averages across models and interventions.
         </li>
       </ul>
     </div>
@@ -822,7 +808,6 @@
         ['Background', 'Stability'],
         ['Motion', 'Similarity'],
         ['Appearance', 'Stability'],
-        ['3D Shape', "Stability"],
         ['Physical', 'Plausibility']
       ];
 
@@ -935,6 +920,7 @@
 
       // Palette matching the paper's sensitivity figure — one consistent color per model
       var palette = {
+        renders: '#64748b',
         cosmos2b:   '#37c789',  // light green
         cosmos14b:  '#248f61',  // mid green
         cosmos3:    '#125b3c',  // dark green
@@ -949,20 +935,22 @@
       // Order: View, Object, Appearance, Scene. 1.0 = as much change as resampling the seed.
       var sensitivityData = {
         v2v: [
-          { id: 'cosmos2b',  label: 'Cosmos2.5-2B',     values: [1.10, 1.18, 0.71, 1.16] },
-          { id: 'cosmos14b', label: 'Cosmos2.5-14B',    values: [1.35, 1.30, 0.76, 1.51] },
-          { id: 'cosmos3',   label: 'Cosmos3-Super',    values: [0.96, 1.04, 0.56, 0.97] },
-          { id: 'magi',      label: 'MAGI-1-4.5B',      values: [1.53, 1.39, 1.03, 1.47] }
+          { id: 'cosmos2b',  label: 'Cosmos2.5-2B',     values: [1.03, 1.01, 0.60, 1.10] },
+          { id: 'cosmos14b', label: 'Cosmos2.5-14B',    values: [1.33, 1.14, 0.64, 1.58] },
+          { id: 'cosmos3',   label: 'Cosmos3-Super',    values: [0.93, 0.89, 0.48, 1.01] },
+          { id: 'magi',      label: 'MAGI-1-4.5B',      values: [1.43, 1.22, 0.94, 1.36] },
+          { id: 'renders', label: 'Ground-truth renders', values: [0.42, 0.50, 0.10, 0.49] }
         ],
         i2v: [
-          { id: 'cosmos2b',  label: 'Cosmos2.5-2B',     values: [1.43, 1.38, 0.87, 1.43] },
-          { id: 'cosmos14b', label: 'Cosmos2.5-14B',    values: [1.30, 1.37, 0.84, 1.52] },
-          { id: 'cosmos3',   label: 'Cosmos3-Super',    values: [1.12, 1.13, 0.61, 1.08] },
-          { id: 'magi',      label: 'MAGI-1-4.5B',      values: [1.61, 1.40, 1.10, 1.60] },
-          { id: 'cogvideox', label: 'CogVideoX1.5-5B',  values: [1.43, 1.41, 1.13, 1.40] },
-          { id: 'wan',       label: 'Wan2.2-14B',       values: [1.01, 1.18, 0.61, 1.04] },
-          { id: 'hunyuan',   label: 'HunyuanVideo-1.5', values: [1.14, 1.34, 0.79, 1.19] },
-          { id: 'minimax',   label: 'MiniMax-H3',       values: [1.38, 1.04, 0.50, 1.38] }
+          { id: 'cosmos2b',  label: 'Cosmos2.5-2B',     values: [1.43, 1.27, 0.81, 1.45] },
+          { id: 'cosmos14b', label: 'Cosmos2.5-14B',    values: [1.29, 1.28, 0.78, 1.60] },
+          { id: 'cosmos3',   label: 'Cosmos3-Super',    values: [1.20, 1.06, 0.58, 1.18] },
+          { id: 'magi',      label: 'MAGI-1-4.5B',      values: [1.46, 1.18, 0.93, 1.41] },
+          { id: 'cogvideox', label: 'CogVideoX1.5-5B',  values: [1.35, 1.30, 0.99, 1.35] },
+          { id: 'wan',       label: 'Wan2.2-14B',       values: [0.92, 1.02, 0.53, 0.99] },
+          { id: 'hunyuan',   label: 'HunyuanVideo-1.5', values: [1.05, 1.23, 0.72, 1.21] },
+          { id: 'minimax',   label: 'MiniMax-H3',       values: [1.50, 0.88, 0.43, 1.56] },
+          { id: 'renders', label: 'Ground-truth renders', values: [0.42, 0.50, 0.10, 0.49] }
         ]
       };
 
